@@ -1,0 +1,39 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:37 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 4
+# Maximum number of values per parameter: 6
+# Number of configurations: 32
+C2_Symbol,C7_Investments,C12_SymbolMatches,C13_MatchPosition
+ValidUpper,MoreThanOne,One,First
+ValidUpper,MoreThanOne,MoreThanOne,Middle
+ValidUpper,MoreThanOne,One,Last
+ValidUpper,One,One,LengthOf1
+ValidUpper,Zero,Zero,NA
+ValidMixed,MoreThanOne,MoreThanOne,First
+ValidMixed,MoreThanOne,One,Middle
+ValidMixed,MoreThanOne,MoreThanOne,Last
+ValidMixed,One,One,LengthOf1
+ValidMixed,Zero,Zero,NA
+Empty,MoreThanOne,MoreThanOne,First
+Empty,MoreThanOne,One,Middle
+Empty,MoreThanOne,MoreThanOne,Last
+Empty,One,One,LengthOf1
+Empty,Zero,Zero,NA
+LeadTrailWS,MoreThanOne,MoreThanOne,First
+LeadTrailWS,MoreThanOne,One,Middle
+LeadTrailWS,MoreThanOne,One,Last
+LeadTrailWS,One,One,LengthOf1
+LeadTrailWS,Zero,Zero,NA
+InnerWS,MoreThanOne,MoreThanOne,First
+InnerWS,MoreThanOne,One,Middle
+InnerWS,MoreThanOne,MoreThanOne,Last
+InnerWS,One,One,LengthOf1
+InnerWS,Zero,Zero,NA
+Null,MoreThanOne,MoreThanOne,First
+Null,MoreThanOne,One,Middle
+Null,MoreThanOne,MoreThanOne,Last
+Null,One,One,LengthOf1
+Null,Zero,Zero,NA
+Empty,One,Zero,NA
+Empty,MoreThanOne,Zero,NA

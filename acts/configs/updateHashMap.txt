@@ -1,0 +1,10 @@
+[System]
+Name: updateHashMap
+
+[Parameter]
+C11_Keyword (enum) : Empty, [OneWord], MultiWord, SpacesOnly, MultiWordLeadTrailWS, OneWordLeadTrailWS, NA
+C7_Investments (enum) : Zero, One, [MoreThanOne]
+
+[Constraint]
+C7_Investments = "Zero" => C11_Keyword = "NA"
+C7_Investments != "Zero" => C11_Keyword != "NA"

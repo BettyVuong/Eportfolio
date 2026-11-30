@@ -1,0 +1,15 @@
+[System]
+Name: buy
+
+[Parameter]
+C1_Type (enum) : [Stock], MutualFund, Other
+C2_Symbol (enum) : [ValidUpper], ValidMixed, Empty, LeadTrailWS, InnerWS, Null
+C3_Name (enum) : Empty, [OneWord], MultiWord, SpacesOnly, MultiWordLeadTrailWS, OneWordLeadTrailWS
+C4_Quantity (enum) : [PosInt], Empty, NegInt, NonNumeric, Zero, Decimal, IntWithWS, IntOverflow
+C5_Price (enum) : [PosDouble], Empty, NegDouble, PosInt, Zero, Infinity, NaN, NonNumeric, DoubleWithWS, MoreThan2DP
+C7_Investments (enum) : Zero, One, [MoreThanOne]
+C12_SymbolMatches (enum) : [Zero], One, MoreThanOne
+
+[Constraint]
+C7_Investments = "Zero" => C12_SymbolMatches = "Zero"
+C7_Investments = "One" => C12_SymbolMatches != "MoreThanOne"

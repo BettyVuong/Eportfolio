@@ -1,0 +1,10 @@
+[System]
+Name: gain
+
+[Parameter]
+C5_Price (enum) : [PosDouble], Empty, NegDouble, PosInt, Zero, Infinity, NaN, NonNumeric, DoubleWithWS, MoreThan2DP, NA
+C7_Investments (enum) : Zero, One, [MoreThanOne]
+
+[Constraint]
+C7_Investments = "Zero" => C5_Price = "NA"
+C7_Investments != "Zero" => C5_Price != "NA"
