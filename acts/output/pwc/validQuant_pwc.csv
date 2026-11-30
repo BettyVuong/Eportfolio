@@ -1,0 +1,55 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:39 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 3
+# Maximum number of values per parameter: 8
+# Number of configurations: 48
+C2_Symbol,C4_Quantity,C7_Investments
+ValidUpper,PosInt,One
+ValidMixed,PosInt,MoreThanOne
+Empty,PosInt,Zero
+LeadTrailWS,PosInt,One
+InnerWS,PosInt,MoreThanOne
+Null,PosInt,Zero
+ValidUpper,Empty,MoreThanOne
+ValidMixed,Empty,Zero
+Empty,Empty,One
+LeadTrailWS,Empty,MoreThanOne
+InnerWS,Empty,Zero
+Null,Empty,One
+ValidUpper,NegInt,Zero
+ValidMixed,NegInt,One
+Empty,NegInt,MoreThanOne
+LeadTrailWS,NegInt,Zero
+InnerWS,NegInt,One
+Null,NegInt,MoreThanOne
+ValidUpper,NonNumeric,Zero
+ValidMixed,NonNumeric,One
+Empty,NonNumeric,MoreThanOne
+LeadTrailWS,NonNumeric,Zero
+InnerWS,NonNumeric,One
+Null,NonNumeric,One
+ValidUpper,Zero,Zero
+ValidMixed,Zero,One
+Empty,Zero,MoreThanOne
+LeadTrailWS,Zero,MoreThanOne
+InnerWS,Zero,MoreThanOne
+Null,Zero,MoreThanOne
+ValidUpper,Decimal,Zero
+ValidMixed,Decimal,One
+Empty,Decimal,MoreThanOne
+LeadTrailWS,Decimal,MoreThanOne
+InnerWS,Decimal,Zero
+Null,Decimal,Zero
+ValidUpper,IntWithWS,Zero
+ValidMixed,IntWithWS,One
+Empty,IntWithWS,MoreThanOne
+LeadTrailWS,IntWithWS,MoreThanOne
+InnerWS,IntWithWS,MoreThanOne
+Null,IntWithWS,MoreThanOne
+ValidUpper,IntOverflow,Zero
+ValidMixed,IntOverflow,One
+Empty,IntOverflow,MoreThanOne
+LeadTrailWS,IntOverflow,MoreThanOne
+InnerWS,IntOverflow,One
+Null,IntOverflow,MoreThanOne

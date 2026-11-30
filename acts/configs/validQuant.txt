@@ -1,0 +1,7 @@
+[System]
+Name: validQuant
+
+[Parameter]
+C2_Symbol (enum) : [ValidUpper], ValidMixed, Empty, LeadTrailWS, InnerWS, Null
+C4_Quantity (enum) : [PosInt], Empty, NegInt, NonNumeric, Zero, Decimal, IntWithWS, IntOverflow
+C7_Investments (enum) : Zero, One, [MoreThanOne]

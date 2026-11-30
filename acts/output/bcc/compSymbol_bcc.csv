@@ -1,0 +1,16 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:19 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 4
+# Maximum number of values per parameter: 6
+# Number of configurations: 9
+C2_Symbol,C7_Investments,C12_SymbolMatches,C13_MatchPosition
+ValidUpper,MoreThanOne,One,Middle
+ValidMixed,MoreThanOne,One,Middle
+Empty,MoreThanOne,One,Middle
+LeadTrailWS,MoreThanOne,One,Middle
+InnerWS,MoreThanOne,One,Middle
+Null,MoreThanOne,One,Middle
+ValidUpper,MoreThanOne,MoreThanOne,Middle
+ValidUpper,MoreThanOne,One,First
+ValidUpper,MoreThanOne,One,Last

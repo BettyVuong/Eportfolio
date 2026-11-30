@@ -1,0 +1,28 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:37 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 2
+# Maximum number of values per parameter: 11
+# Number of configurations: 21
+C5_Price,C7_Investments
+PosDouble,One
+PosDouble,MoreThanOne
+Empty,One
+Empty,MoreThanOne
+NegDouble,One
+NegDouble,MoreThanOne
+PosInt,One
+PosInt,MoreThanOne
+Zero,One
+Zero,MoreThanOne
+Infinity,One
+Infinity,MoreThanOne
+NaN,One
+NaN,MoreThanOne
+NonNumeric,One
+NonNumeric,MoreThanOne
+DoubleWithWS,One
+DoubleWithWS,MoreThanOne
+MoreThan2DP,One
+MoreThan2DP,MoreThanOne
+NA,Zero

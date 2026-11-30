@@ -1,0 +1,39 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:19 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 7
+# Maximum number of values per parameter: 10
+# Number of configurations: 32
+C2_Symbol,C11_Keyword,C8_MinPrice,C9_MaxPrice,C7_Investments,C12_SymbolMatches,C13_MatchPosition
+ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidMixed,OneWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+Empty,OneWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+LeadTrailWS,OneWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+InnerWS,OneWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+Null,OneWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,Empty,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,MultiWord,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,SpacesOnly,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,MultiWordLeadTrailWS,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWordLeadTrailWS,PosDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,Empty,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,NegDouble,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosInt,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,Zero,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,Infinity,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,NaN,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,NonNumeric,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,DoubleWithWS,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,MoreThan2DP,PosDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,Empty,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,NegDouble,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,PosInt,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,Zero,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,Infinity,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,NaN,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,NonNumeric,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,DoubleWithWS,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,MoreThan2DP,MoreThanOne,One,Middle
+ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,MoreThanOne,Middle
+ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,One,First
+ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,One,Last

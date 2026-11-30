@@ -1,0 +1,59 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:38 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 3
+# Maximum number of values per parameter: 10
+# Number of configurations: 52
+C5_Price,C6_Index,C7_Investments
+PosDouble,First,MoreThanOne
+PosDouble,Middle,MoreThanOne
+PosDouble,Last,MoreThanOne
+PosDouble,LengthOf1,One
+PosDouble,OutOfBounds,Zero
+Empty,First,MoreThanOne
+Empty,Middle,MoreThanOne
+Empty,Last,MoreThanOne
+Empty,LengthOf1,One
+Empty,OutOfBounds,Zero
+NegDouble,First,MoreThanOne
+NegDouble,Middle,MoreThanOne
+NegDouble,Last,MoreThanOne
+NegDouble,LengthOf1,One
+NegDouble,OutOfBounds,Zero
+PosInt,First,MoreThanOne
+PosInt,Middle,MoreThanOne
+PosInt,Last,MoreThanOne
+PosInt,LengthOf1,One
+PosInt,OutOfBounds,Zero
+Zero,First,MoreThanOne
+Zero,Middle,MoreThanOne
+Zero,Last,MoreThanOne
+Zero,LengthOf1,One
+Zero,OutOfBounds,Zero
+Infinity,First,MoreThanOne
+Infinity,Middle,MoreThanOne
+Infinity,Last,MoreThanOne
+Infinity,LengthOf1,One
+Infinity,OutOfBounds,Zero
+NaN,First,MoreThanOne
+NaN,Middle,MoreThanOne
+NaN,Last,MoreThanOne
+NaN,LengthOf1,One
+NaN,OutOfBounds,Zero
+NonNumeric,First,MoreThanOne
+NonNumeric,Middle,MoreThanOne
+NonNumeric,Last,MoreThanOne
+NonNumeric,LengthOf1,One
+NonNumeric,OutOfBounds,Zero
+DoubleWithWS,First,MoreThanOne
+DoubleWithWS,Middle,MoreThanOne
+DoubleWithWS,Last,MoreThanOne
+DoubleWithWS,LengthOf1,One
+DoubleWithWS,OutOfBounds,Zero
+MoreThan2DP,First,MoreThanOne
+MoreThan2DP,Middle,MoreThanOne
+MoreThan2DP,Last,MoreThanOne
+MoreThan2DP,LengthOf1,One
+MoreThan2DP,OutOfBounds,Zero
+Infinity,OutOfBounds,One
+Infinity,OutOfBounds,MoreThanOne

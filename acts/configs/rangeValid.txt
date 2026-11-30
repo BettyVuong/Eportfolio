@@ -1,0 +1,6 @@
+[System]
+Name: rangeValid
+
+[Parameter]
+C8_MinPrice (enum) : [PosDouble], Empty, NegDouble, PosInt, Zero, Infinity, NaN, NonNumeric, DoubleWithWS, MoreThan2DP
+C9_MaxPrice (enum) : [PosDouble], Empty, NegDouble, PosInt, Zero, Infinity, NaN, NonNumeric, DoubleWithWS, MoreThan2DP
