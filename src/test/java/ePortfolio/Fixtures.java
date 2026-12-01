@@ -35,7 +35,7 @@ final class Fixtures {
 
     static void duplicateSymbol(){
         fixture1();
-        addStock("AAPL", "Apple Inc.", 15, 200.0); // i=4
+        addStock("BAC", "Bank of America", 15, 200.0); // i=4
         rebuildKeywords();
     }
 
