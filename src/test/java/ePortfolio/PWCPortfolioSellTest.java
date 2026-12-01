@@ -1,19 +1,12 @@
 package ePortfolio;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.CsvFileSource;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.stream.Stream;
-
 import static org.junit.jupiter.api.Assertions.*;
-//pruned a bunch of infeasible rows row the number of investments was 1 but matched more than one investment
-// could still prune more where there are zero investments but one or more matches
-class PortfolioBuyTest {
 
+public class PWCPortfolioSellTest {
     @BeforeEach
     void resetState() {
         Portfolio.investments.clear();
@@ -21,50 +14,45 @@ class PortfolioBuyTest {
         Portfolio.totalGainStr = "";
     }
 
-    @ParameterizedTest(name = "[TC {0}] C1={1} | C2={2} | C4={4} | C5={5} | C7={6} | C12={7}")
-    @CsvFileSource(resources = "/buy_pwc.tsv", delimiter = '\t')
-    void buy_pairwise(
-            String tc,
-            String typeBlock,
+    @ParameterizedTest(name = "[{index}] C2={0} | C4={1} | C5={2} | C7={3} | C8={4} | C12={5}")
+    @CsvFileSource(resources = "/sell_pwc.csv", delimiter = ',')
+    void sell_pairwise(
             String symbolBlock,
-            String nameBlock,
             String qtyBlock,
             String priceBlock,
             String countBlock,
+            String seededTypeBlock,
             String matchBlock
     ) {
+        seedPortfolio(countBlock, seededTypeBlock, matchBlock);
 
-        seedPortfolio(countBlock, matchBlock);
-
-        String type = mapType(typeBlock);
         String symbol = mapSymbol(symbolBlock);
-        String name = mapName(nameBlock);
         String quantity = mapQuantity(qtyBlock);
         String price = mapPrice(priceBlock);
 
-        if ("Null".equals(symbolBlock)) {
-            assertThrows(
-                    NullPointerException.class,
-                    () -> Portfolio.buy(type, symbol, name, quantity, price),
-                    () -> "Expected NullPointerException for TC " + tc
-            );
-        } else if (expectsIllegalArgument(symbolBlock, qtyBlock, priceBlock)) {
-            assertThrows(
-                    IllegalArgumentException.class,
-                    () -> Portfolio.buy(type, symbol, name, quantity, price),
-                    () -> "Expected IllegalArgumentException for TC " + tc
-            );
-        } else {
-            String result = assertDoesNotThrow(
-                    () -> Portfolio.buy(type, symbol, name, quantity, price),
-                    () -> "Unexpected exception for TC " + tc
-            );
-            assertNotNull(result, "Expected non-null return message for TC " + tc);
+        String expected = expectedOutcome(symbolBlock, qtyBlock, priceBlock, countBlock, matchBlock);
+
+        switch (expected) {
+            case "EMPTY":
+                String emptyResult = assertDoesNotThrow(() -> Portfolio.sell(symbol, quantity, price));
+                assertNotNull(emptyResult);
+                break;
+            case "Null Pointer Exception":
+                assertThrows(NullPointerException.class,() -> Portfolio.sell(symbol, quantity, price));
+                break;
+            case "Illegal Argument":
+                assertThrows(IllegalArgumentException.class,() -> Portfolio.sell(symbol, quantity, price));
+                break;
+            case "OK":
+                String result = assertDoesNotThrow(() -> Portfolio.sell(symbol, quantity, price));
+                assertNotNull(result);
+                break;
         }
+
+
     }
 
     
-
 
     // Sets up portfolio based on the TC
     public static void seedPortfolio(String countBlock, String matchBlock) {
@@ -118,17 +106,41 @@ class PortfolioBuyTest {
         return;
     }
 
-    public static String mapType(String block){
-        switch(block){
-            case "Stock":
-                return "Stock";
-            case "Mutual Fund":
-                return "Mutual Fund";
-            case "Other":
-                return "Bond";
-            default:
-                throw new IllegalArgumentException("Unknown C1 block: " + block);
+
+    public static String expectedOutcome(
+        String symbolBlock,
+        String qtyBlock,
+        String priceBlock,
+        String countBlock,
+        String matchBlock
+    ){
+        if ("Zero".equals(countBlock)){
+            return "Empty";
         }
+
+        if ("Null".equals(symbolBlock)) {
+            return "Null Pointer Exception";
+        }
+
+        boolean invalidSymbol = "Empty".equals(symbolBlock) || "Whitespace in symbol".equals(symbolBlock);
+
+        if (invalidSymbol) {
+            return "Illegal Argument";
+        }
+
+        if ("Zero".equals(matchBlock)) {
+            return "OK";
+        }
+
+        boolean invalidQty = !("Positive integer".equals(qtyBlock) || "Integer with whitespace".equals(qtyBlock));
+
+        boolean invalidPrice = !("Positive double".equals(priceBlock) || "Positive integer".equals(priceBlock) || "Double with whitespace".equals(priceBlock) || "More than 2 decimal places".equals(priceBlock));
+
+        if (invalidQty || invalidPrice) {
+            return "Illegal Argument";
+        }
+
+        return "OK";
     }
 
     public static String mapSymbol(String block){
@@ -143,25 +155,6 @@ class PortfolioBuyTest {
                 return "AA PL";
             default:
                 throw new IllegalArgumentException("Unknown C2 block: " + block);
-        }
-    }
-
-    public static String mapName(String block){
-        switch (block){
-            case "Empty":
-                return "";
-            case "Spaces only":
-                return "   ";
-            case "One word":
-                return "Apple";
-            case "Multiple words":
-                return "Google inc.";
-            case "One word trailing or leading whitespace":
-                return "   Spotify ";
-            case "Multiple words with trailing or leading space":
-                return " Amazon inc. ";
-            default:
-                throw new IllegalArgumentException("Unknown C3 block: " + block);
         }
     }
 
@@ -216,28 +209,5 @@ class PortfolioBuyTest {
         }
     }
 
-    public static boolean expectsIllegalArgument(
-          //  String typeBlock,
-            String symbolBlock,
-            String qtyBlock,
-            String priceBlock
-    ) {
-       // boolean invalidType = "Other".equals(typeBlock);
-        boolean invalidSymbol = "Empty".equals(symbolBlock)
-                || "Whitespace in symbol".equals(symbolBlock);
-        boolean invalidQty = !("Positive integer".equals(qtyBlock)
-                || "Integer with whitespace".equals(qtyBlock));
-        boolean invalidPrice = !("Positive double".equals(priceBlock)
-                || "Positive integer".equals(priceBlock)
-                || "Double with whitespace".equals(priceBlock))
-                || "Too large (infinity)".equals(priceBlock)
-                || "NaN".equals(priceBlock);
-
-        return  invalidSymbol || invalidQty || invalidPrice;
-    }
-
-
+    
 }
-
-
-
