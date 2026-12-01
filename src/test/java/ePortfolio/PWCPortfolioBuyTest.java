@@ -10,21 +10,19 @@ import java.nio.file.Path;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
-//pruned a bunch of infeasible rows row the number of investments was 1 but matched more than one investment
-// could still prune more where there are zero investments but one or more matches
+
+
 class PWCPortfolioBuyTest {
 
     @BeforeEach
-    void resetState() {
-        Portfolio.investments.clear();
-        Portfolio.keyWords.clear();
-        Portfolio.totalGainStr = "";
+    void setUp() {
+        Fixtures.reset();
     }
 
-    @ParameterizedTest(name = "[TC {0}] C1={1} | C2={2} | C4={4} | C5={5} | C7={6} | C12={7}")
-    @CsvFileSource(resources = "/buy_pwc.csv", delimiter = ',')
+    @ParameterizedTest(name = "PWC buy #{index}: {0} {1} {2} {3} {4} {5} {6}")
+    @CsvFileSource(resources = "/pwc/buy_pwc.csv", delimiter = ',', numLinesToSkip = 7)
     void buy_pairwise(
-            String tc,
+            // All of the blocks from the IDM
             String typeBlock,
             String symbolBlock,
             String nameBlock,
@@ -34,213 +32,92 @@ class PWCPortfolioBuyTest {
             String matchBlock
     ) {
 
-        seedPortfolio(countBlock, matchBlock);
 
-        String type = mapType(typeBlock);
-        String symbol = mapSymbol(symbolBlock);
-        String name = mapName(nameBlock);
-        String quantity = mapQuantity(qtyBlock);
-        String price = mapPrice(priceBlock);
+        Fixtures.forState(countBlock, matchBlock);
+        int sizeBefore = Portfolio.investments.size();
+
+        // Map all of the values from their block String valeues from IDM table
+        String baseSymbol = Blocks.targetSymbol(matchBlock, "First");
+        String symbol = Blocks.formatSymbol(symbolBlock, baseSymbol);
+        String type = Blocks.type(typeBlock);
+        String name = Blocks.name(nameBlock);
+        String quantity = Blocks.quantity(qtyBlock);
+        String price = Blocks.price(priceBlock);
 
 
-        String expected = expectedOutcome(tc, typeBlock, symbolBlock, nameBlock, qtyBlock, priceBlock, countBlock, matchBlock);
+        // Find expected outcome for the combination for that TC
+        String expected = expectedOutcome( typeBlock, symbolBlock, nameBlock, qtyBlock, priceBlock, countBlock, matchBlock);
 
         switch (expected) {
-        case "Null Pointer Exception":
-            assertThrows(NullPointerException.class,() -> Portfolio.buy(type, symbol, name, quantity, price));
-            break;
-        case "Illegal Argument":
-            assertThrows(IllegalArgumentException.class,() -> Portfolio.buy(type, symbol, name, quantity, price));
-            break;
-        case "OK":
-            String result = assertDoesNotThrow(() -> Portfolio.buy(type, symbol, name, quantity, price));
-            assertNotNull(result);
-            break;
+            case "Null Pointer Exception":
+                assertThrows(
+                        NullPointerException.class,
+                        () -> Portfolio.buy(type, symbol, name, quantity, price)
+                );
+                break;
+            case "Illegal Argument":
+                assertThrows(
+                        IllegalArgumentException.class,
+                        () -> Portfolio.buy(type, symbol, name, quantity, price)
+                );
+                break;
+            case "OK":
+                String result = assertDoesNotThrow(
+                        () -> Portfolio.buy(type, symbol, name, quantity, price)
+                );
+                assertNotNull(result);
+                if ("Zero".equals(matchBlock)) { // should be for PIT mutation testing
+                    assertEquals(sizeBefore + 1, Portfolio.investments.size());
+                    Investment added = Portfolio.investments.get(Portfolio.investments.size() - 1);
+                    assertEquals(baseSymbol, added.getSymbol());
+                    assertTrue(added.getQuantity() > 0);
+                    assertTrue(added.getPrice() > 0.0);
+                    assertTrue(added.getBookVal() > 0.0);
+                } else {
+                    assertEquals(sizeBefore, Portfolio.investments.size());
+                    Investment matched = Portfolio.investments.stream()
+                            .filter(inv -> inv.getSymbol().equalsIgnoreCase(baseSymbol))
+                            .findFirst()
+                            .orElseThrow();
+                    assertTrue(matched.getQuantity() > 0);
+                    assertTrue(matched.getBookVal() > 0.0);
+                }
+                break;
         }
             
        
     }
 
     
-
-
-    // Sets up portfolio based on the TC
-    public static void seedPortfolio(String countBlock, String matchBlock) {
-        int existingCount;
-        switch (countBlock) {
-            case "Zero":
-                existingCount = 0;
-                break;
-            case "One":
-                existingCount = 1;
-                break;
-            case "More than One":
-                existingCount = 2;
-                break;
-            default:
-                 throw new IllegalArgumentException("Unknown C7 block: " + countBlock);
-        };
-
-        int matches;
-        switch (matchBlock){
-            case "Zero":
-                matches = 0;
-                break;
-            case "One":
-                matches = 1;
-                break;
-            case "More than One":
-                matches = 2;
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown C12 block: " + matchBlock);
-        }
-
-        for (int i = 0; i < existingCount ; i ++){
-            String sym;
-            if (i < matches){
-                sym = "AAPL";
-            }else{
-                sym = "MSFT" + i;
-                
-            }
-            Stock s = new Stock();
-            s.setType("stock");
-            s.setSymbol(sym);
-            s.setName("Sample " + sym);
-            s.setQuantity(10);
-            s.setPrice(50.0);
-            s.calculateBookVal(10, 50.0);
-            Portfolio.investments.add(s);
-        }
-        return;
-    }
-
-    public static String mapType(String block){
-        switch(block){
-            case "Stock":
-                return "Stock";
-            case "Mutual Fund":
-                return "Mutual Fund";
-            case "Other":
-                return "Bond";
-            default:
-                throw new IllegalArgumentException("Unknown C1 block: " + block);
-        }
-    }
-
-    public static String mapSymbol(String block){
-         switch(block){
-            case "Empty":
-                return "";
-            case "Null":
-                return null;
-            case "Leading or trailing whitespace":
-                return "  AAPL  ";
-            case "Whitespace in symbol":
-                return "AA PL";
-            default:
-                throw new IllegalArgumentException("Unknown C2 block: " + block);
-        }
-    }
-
-    public static String mapName(String block){
-        switch (block){
-            case "Empty":
-                return "";
-            case "Spaces only":
-                return "   ";
-            case "One word":
-                return "Apple";
-            case "Multiple words":
-                return "Google inc.";
-            case "One word trailing or leading whitespace":
-                return "   Spotify ";
-            case "Multiple words with trailing or leading space":
-                return " Amazon inc. ";
-            default:
-                throw new IllegalArgumentException("Unknown C3 block: " + block);
-        }
-    }
-
-    public static String mapQuantity(String block){
-        switch (block){
-            case "Empty":
-                return "";
-            case "Positive integer":
-                return "2";
-            case "Negative integer":
-                return "-3";
-            case "Zero":
-                return "0";
-            case "Decimal":
-                return "19.0";
-            case "Non-numeric":
-                return "J";
-            case "Integer with whitespace":
-                return "    2  ";
-            case "Integer overflow":
-                return "2147483649";
-            default:
-                throw new IllegalArgumentException("Unknown C4 block: " + block);
-        }
-    }
-
-    public static String mapPrice(String block){
-        switch (block){
-            case "Empty":
-                return "";
-            case "Positive double":
-                return "2.0";
-            case "Negative double":
-                return "-7.0";
-            case "Positive integer":
-                return "11";
-            case "Zero":
-                return "0";
-            case "Non-numeric":
-                return "J";
-            case "Too large (infinity)": //double check this one but for now
-                return "Infinity";
-            case "NaN":
-                return "NaN";
-            case "Double with whitespace":
-                return "  2.0";
-            case "More than 2 decimal places":
-                return "1.23456";
-            default:
-                throw new IllegalArgumentException("Unknown C5 block: " + block);
-
-        }
-    }
-
-
-
+    // Gets the block values for a TC and gives the expected outcome based on that combination
     public static String expectedOutcome(
-            String tc,
             String typeBlock,
             String symbolBlock,
             String nameBlock,
             String qtyBlock,
             String priceBlock,
             String countBlock,
-            String matchBlock){
-
-        if ("Null".equals(symbolBlock)){
+            String matchBlock
+    ) {
+        // If a null value is used should return a null pointer exception
+        if ("Null".equals(symbolBlock)) {
             return "Null Pointer Exception";
         }
 
-        boolean invalidSymbol = "Empty".equals(symbolBlock) || "Whitespace in symbol".equals(symbolBlock);
-        boolean invalidQty = !("Positive integer".equals(qtyBlock) || "Integer with whitespace".equals(qtyBlock));
-        boolean invalidPrice = !("Positive double".equals(priceBlock) || "Positive integer".equals(priceBlock) || "Double with whitespace".equals(priceBlock) || "More than 2 decimal places".equals(priceBlock));
-        
+        // Any mutual fund or stock should havea symbol and will not have spaces within it
+        boolean invalidSymbol = "Empty".equals(symbolBlock)|| "SpaceInSym".equals(symbolBlock);
+
+        boolean invalidQty = !("PosInt".equals(qtyBlock)|| "LeadTrailWS".equals(qtyBlock));
+
+        boolean invalidPrice = !("PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)|| "LeadTrailWS".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock));
+
         if (invalidSymbol || invalidQty || invalidPrice) {
             return "Illegal Argument";
         }
 
         return "OK";
-
     }
+
 
 
 }
