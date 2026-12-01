@@ -7,4 +7,5 @@ build/
 .gradle/
 LastOpenedFiles.xml
 acts_3.3.jar
-settings.jsonbin/
+.vscode/
+bin/
