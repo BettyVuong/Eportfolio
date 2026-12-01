@@ -1,0 +1,20 @@
+package ePortfolio;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
+
+class BCCPortfolioCompSymbolTest {
+
+    @BeforeEach
+    void setUp(){
+        Fixtures.reset();
+    }
+
+    @ParameterizedTest(name = "BCC compSymbol #{index}: C2={0} | C7={1} | C12={2} | C13={3}")
+    @CsvFileSource(resources = "/bcc/compSymbol_bcc.csv", numLinesToSkip = 1)
+    void testCompSymbol(String c2, String c7, String c12, String c13) {
+        CompSymbolOracle.execute(c2, c7, c12, c13);
+    }
+    
+}
