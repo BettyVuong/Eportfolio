@@ -9,3 +9,5 @@ Middle,MoreThanOne
 First,MoreThanOne
 Last,MoreThanOne
 OutOfBounds,MoreThanOne
+LengthOf1,One
+OutofBounds,Zero

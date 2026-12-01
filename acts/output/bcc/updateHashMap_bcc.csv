@@ -12,3 +12,4 @@ SpacesOnly,MoreThanOne
 MultiWordLeadTrailWS,MoreThanOne
 OneWordLeadTrailWS,MoreThanOne
 OneWord,One
+NA,Zero

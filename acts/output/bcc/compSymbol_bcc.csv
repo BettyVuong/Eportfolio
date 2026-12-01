@@ -14,3 +14,6 @@ Null,MoreThanOne,One,Middle
 ValidUpper,MoreThanOne,MoreThanOne,Middle
 ValidUpper,MoreThanOne,One,First
 ValidUpper,MoreThanOne,One,Last
+ValidUpper,MoreThanOne,Zero,NA
+ValidUpper,One,One,LengthOf1
+ValidUpper,Zero,Zero,NA

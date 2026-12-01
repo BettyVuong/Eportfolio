@@ -16,3 +16,4 @@ NonNumeric,MoreThanOne
 DoubleWithWS,MoreThanOne
 MoreThan2DP,MoreThanOne
 PosDouble,One
+NA,Zero

@@ -30,3 +30,6 @@ ValidUpper,PosInt,MoreThan2DP,MoreThanOne,One,Middle
 ValidUpper,PosInt,PosDouble,MoreThanOne,MoreThanOne,Middle
 ValidUpper,PosInt,PosDouble,MoreThanOne,One,First
 ValidUpper,PosInt,PosDouble,MoreThanOne,One,Last
+ValidUpper,PosInt,PosDouble,MoreThanOne,Zero,NA
+ValidUpper,PosInt,PosDouble,One,One,LengthOf1
+ValidUpper,PosInt,PosDouble,Zero,Zero,NA

@@ -37,3 +37,6 @@ ValidUpper,OneWord,PosDouble,MoreThan2DP,MoreThanOne,One,Middle
 ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,MoreThanOne,Middle
 ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,One,First
 ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,One,Last
+ValidUpper,OneWord,PosDouble,PosDouble,MoreThanOne,Zero,NA
+ValidUpper,OneWord,PosDouble,PosDouble,One,One,LengthOf1
+ValidUpper,OneWord,PosDouble,PosDouble,Zero,Zero,NA
