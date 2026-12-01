@@ -9,7 +9,7 @@ final class CompSymbolOracle {
     static void execute(String c2, String c7, String c12, String c13) {
         //create test fixture based on the state of c7 and c12
         Fixtures.forState(c7, c12);
-        
+        // get inputs for compSymbol
         String target = Blocks.targetSymbol(c12, c13);
         String symbol = Blocks.formatSymbol(c2, target);
         String row = "C2=" + c2 + " | C7=" + c7 + " | C12=" + c12 + " | C13=" + c13;
@@ -54,18 +54,12 @@ final class CompSymbolOracle {
             }
         } else if ("Zero".equals(c12)) {
             return Outcome.NOT_FOUND;
-        }
-
-        switch (c2) {
-            case "ValidUpper":
-            case "ValidMixed":
-                return Outcome.PASS;
-            case "LeadTrailWS":
-            case "Empty":
-            case "InnerWS":
-                return Outcome.NOT_FOUND;
-            default:
-                throw new IllegalArgumentException("Invalid c2 value: " + c2);
+        }else if ("ValidUpper".equals(c2) || "ValidMixed".equals(c2)) {
+            return Outcome.PASS;
+        } else if ("Empty".equals(c2) || "LeadTrailWS".equals(c2) || "InnerWS".equals(c2)) {
+            return Outcome.NOT_FOUND;
+        } else {
+            throw new IllegalArgumentException("Invalid c2 value: " + c2);
         }
     }
 
