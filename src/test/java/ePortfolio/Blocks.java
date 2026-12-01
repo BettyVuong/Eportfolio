@@ -90,5 +90,116 @@ final class Blocks {
                 throw new IllegalArgumentException("Invalid c5 value: " + c5);
         }
     }
+
+    // investment type
+    static String type(String c1){
+        switch(c1) {
+            case "Stock":
+                return "stock";
+            case "MutualFund":
+                return "mutual fund";
+            case "Other":
+                return "bond";
+            default:
+                throw new IllegalArgumentException("Invalid c1 value: " + c1);
+        }
+    }
+
+    // investment name
+    static String name(String c3) {
+        switch(c3) {
+            case "Empty":
+                return "";
+            case "OneWord":
+                return "Tesla";
+            case "MultiWord":
+                return "Tesla Inc.";
+            case "SpacesOnly":
+                return "   ";
+            case "MultiWordLeadTrailWS":
+                return "  Tesla Inc.  ";
+            case "OneWordLeadTrailWS":
+                return "  Tesla  ";
+            default:
+                throw new IllegalArgumentException("Invalid c3 value: " + c3);
+        }
+    }
+
+    // investment quantity
+    static String quantity(String c4) {
+        switch(c4) {
+            case "PosInt":
+                return "10";
+            case "Zero":
+                return "0";
+            case "NegInt":
+                return "-10";
+            case "Empty":
+                return "";
+            case "NonNumeric":
+                return "q";
+            case "Decimal":
+                return "19.0";
+            case "IntWithWS":
+                return " 10 ";
+            case "IntOverflow":
+                return "2147483649";
+            default:
+                throw new IllegalArgumentException("Invalid c4 value: " + c4);
+        }
+    }
     
+    // keyword search
+    static String keyword(String c11) {
+        switch(c11){
+            case "Empty":
+                return "";
+            case "OneWord":
+                return "bank";
+            case "MultiWord":
+                return "bank america";
+            case "SpacesOnly":
+                return "   ";
+            case "MultiWordLeadTrailWS":
+                return "  bank america  ";
+            case "OneWordLeadTrailWS":
+                return "  bank  ";
+            default:
+                throw new IllegalArgumentException("Invalid c11 value: " + c11);
+        }
+    }
+
+    // return min price
+    static String minPrice(String c8) {
+        switch(c8) {
+            case "PosDouble":
+                return "50.0";
+            case "PosInt":
+                return "50";
+            case "MoreThan2DP":
+                return "50.123";
+            case "DoubleWithWS":
+                return " 50.0 ";
+            default:
+                return price(c8);
+        }
+    }
+
+
+    // return max price
+    static String maxPrice(String c8) {
+        switch(c8) {
+            case "PosDouble":
+                return "150.0";
+            case "PosInt":
+                return "150";
+            case "MoreThan2DP":
+                return "150.123";
+            case "DoubleWithWS":
+                return " 150.0 ";
+            default:
+                return price(c8);
+        }
+    }
+
 }

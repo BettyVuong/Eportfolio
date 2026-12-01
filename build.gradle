@@ -47,3 +47,11 @@ pitest {
     outputFormats = ['HTML', 'XML']
     timestampedReports = false
 }
+
+sourceSets {
+    test {
+        resources {
+            srcDir 'acts/output'
+        }
+    }
+}
