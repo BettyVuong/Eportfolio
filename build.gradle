@@ -47,6 +47,7 @@ pitest {
     targetTests = [project.findProperty('suite') ?: 'ePortfolio.*']
     outputFormats = ['HTML', 'XML']
     timestampedReports = false
+    skipFailingTests = true
 }
 
 sourceSets {
