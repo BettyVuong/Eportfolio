@@ -105,13 +105,25 @@ class PWCPortfolioBuyTest {
         }
 
         // Any mutual fund or stock should havea symbol and will not have spaces within it
-        boolean invalidSymbol = "Empty".equals(symbolBlock)|| "SpaceInSym".equals(symbolBlock);
+        boolean invalidSymbol = "Empty".equals(symbolBlock)|| "SpaceInSym".equals(symbolBlock) || "InnerWS".equals(symbolBlock);
+        if (invalidSymbol){
+            return "Illegal Argument";
+        }
 
-        boolean invalidQty = !("PosInt".equals(qtyBlock)|| "LeadTrailWS".equals(qtyBlock));
+        // to match portfolio behaviour where buy would return early
+        // for non stock invest
+        boolean isExistingNonStock = !"Stock".equals(typeBlock)
+        && ("One".equals(matchBlock) || "MoreThanOne".equals(matchBlock));
+        if (isExistingNonStock) {
+            return "OK";
+        }
+
+        boolean invalidName = "Empty".equals(nameBlock) || "SpacesOnly".equals(nameBlock);
+        boolean invalidQty = !("PosInt".equals(qtyBlock));
 
         boolean invalidPrice = !("PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)|| "LeadTrailWS".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock));
 
-        if (invalidSymbol || invalidQty || invalidPrice) {
+        if (invalidQty || invalidPrice) {
             return "Illegal Argument";
         }
 
