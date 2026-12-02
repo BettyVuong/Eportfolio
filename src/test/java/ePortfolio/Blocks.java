@@ -91,6 +91,16 @@ final class Blocks {
         }
     }
 
+    static boolean invalidPrice(String c5){
+        if ("NegDouble".equals(c5) || "Zero".equals(c5) || "Infinity".equals(c5) || "NaN".equals(c5) || "NonNumeric".equals(c5)) {
+            return true;
+        } else if ("PosDouble".equals(c5) || "PosInt".equals(c5) || "Empty".equals(c5) || "MoreThan2DP".equals(c5) || "DoubleWithWS".equals(c5)) {
+            return false;
+        } else {
+            throw new IllegalArgumentException("Invalid c5 value: " + c5);
+        }
+    }
+
     // investment type
     static String type(String c1){
         switch(c1) {
