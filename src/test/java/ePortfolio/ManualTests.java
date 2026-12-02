@@ -287,7 +287,7 @@ public class ManualTests {
     }
 
     //Input: []
-    / Output: gain(): “$0.0”
+    // Output: gain(): “$0.0”
     @Test
     void gainEmptyPortfolio(){
         Fixtures.reset();
@@ -300,6 +300,8 @@ public class ManualTests {
         assertEquals("$0.0", Portfolio.totalGainStr);
     }
 
+    // Input: [“”, “”, “”, “”]
+    // Output: "AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00, SSTEX: State Street Bond Quantity: 50, Price: $60.00, BAC: Bank of America Quantity: 100, Price: $150 Book Value: $1500.00, BMO: Bank of Montreal Quantity: 70, Price: $130 Book Value: $9100.00”
     @Test
     void searchAllFieldsEmpty(){
         Fixtures.reset();
@@ -321,4 +323,214 @@ public class ManualTests {
         assertTrue(result.contains("BAC"));
         assertTrue(result.contains("BMO"));
     }
+
+    // Input: [ApPL, “”, “”, “”], [“”, “Bank of america”, “”, “”]
+    // Output: "AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00", “BAC: Bank of America Quantity: 100, Price: $150 Book Value: $1500.00”
+    @Test
+    void searchMixCase(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+        });
+
+        String symbolResult = assertDoesNotThrow(() -> Portfolio.search("ApPL", "", "", ""));
+        assertNotNull(symbolResult);
+        assertTrue(symbolResult.contains("AAPL"));
+        assertTrue(symbolResult.contains("Apple"));
+        assertFalse(symbolResult.contains("BAC"));
+
+        String keywordResult = assertDoesNotThrow(() -> Portfolio.search("", "Bank of america", "", ""));
+        assertNotNull(keywordResult);
+        assertTrue(keywordResult.contains("BAC"));
+        assertTrue(keywordResult.contains("Bank of America"));
+        assertFalse(keywordResult.contains("AAPL"));
+    }
+
+
+    //Input: [APPL, “”, “”, “”]
+    // Output: AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00"
+    @Test
+    void searchBySymbol(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");});
+
+        String result = assertDoesNotThrow(() -> Portfolio.search("AAPL", "", "", ""));
+
+        assertNotNull(result);
+        assertTrue(result.contains("AAPL"));
+        assertTrue(result.contains("Apple"));
+        assertFalse(result.contains("BAC"));
+    }
+
+
+    //Input: [“”, “Bank”, “”, “”]
+    // Output: “BAC: Bank of America Quantity: 100, Price: $150 Book Value: $1500.00”
+    @Test
+    void searchByKeyword(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+        });
+
+        String result = assertDoesNotThrow(() -> Portfolio.search("", "Bank", "", ""));
+
+        assertNotNull(result);
+        assertTrue(result.contains("BAC"));
+        assertTrue(result.contains("Bank of America"));
+        assertFalse(result.contains("AAPL"));
+    }
+
+    //Input: [“”, “”, 100, “”]
+    // Output: "AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00, BAC: Bank of America Quantity: 100, Price: $150 Book Value: $1500.00, BMO: Bank of Montreal Quantity: 70, Price: $130 Book 
+    @Test
+    void searchByPriceRange(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");
+            Portfolio.buy("MutualFund", "SSTEX", "State Street Bond", "50", "60.0");
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+            Portfolio.buy("Stock", "BMO", "Bank of Montreal", "70", "130.0");
+        });
+
+        String result = assertDoesNotThrow(() -> Portfolio.search("", "", "100", ""));
+
+        assertNotNull(result);
+        assertTrue(result.contains("AAPL"));
+        assertTrue(result.contains("BAC"));
+        assertTrue(result.contains("BMO"));
+        assertFalse(result.contains("SSTEX"));
+
+        int posAapl = result.indexOf("AAPL");
+        int posBac = result.indexOf("BAC");
+        int posBmo = result.indexOf("BMO");
+        assertTrue(posAapl >= 0 && posAapl < posBac && posBac < posBmo);
+    }
+
+
+    // Input: [“”, “”, 50, 140], [“”, “”, 80, 80], [“”, “”, “”, 180]
+    // Output: "SSTEX: State Street Bond Quantity: 50, Price: $60.00, BMO: Bank of Montreal Quantity: 70, Price: $130 Book Value: $9100.00”, “SSTEX: State Street Bond Quantity: 50, Price: $60.00”, “AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00”
+    @Test
+    void searchDiffRanges(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");
+            Portfolio.buy("MutualFund", "SSTEX", "State Street Bond", "50", "60.0");
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+            Portfolio.buy("Stock", "BMO", "Bank of Montreal", "70", "130.0");
+        });
+
+        // 1. Min 50, Max 140 -> range "50-140"
+        String minMaxResult = assertDoesNotThrow(() -> Portfolio.search("", "", "50", "140"));
+        assertNotNull(minMaxResult);
+        assertTrue(minMaxResult.contains("SSTEX"));
+        assertTrue(minMaxResult.contains("BMO"));
+
+        // 2. Min 80, Max 80 -> range "80-80"
+        String equalBoundsResult = assertDoesNotThrow(() -> Portfolio.search("", "", "80", "80"));
+        assertNotNull(equalBoundsResult);
+        assertTrue(equalBoundsResult.contains("AAPL"));
+        assertTrue(equalBoundsResult.contains("BAC"));
+        assertTrue(equalBoundsResult.contains("BMO"));
+
+        // 3. Max only 180 -> range "-180" (price <= 180.0)
+        String maxOnlyResult = assertDoesNotThrow(() -> Portfolio.search("", "", "", "180"));
+        assertNotNull(maxOnlyResult);
+        assertTrue(maxOnlyResult.contains("SSTEX"));
+        assertTrue(maxOnlyResult.contains("BAC"));
+        assertTrue(maxOnlyResult.contains("BMO"));
+        assertFalse(maxOnlyResult.contains("AAPL"));
+    }
+
+    //Input: [AAPL, “”, 100, “”], [“”, “bank”, 100, “”]
+    // Output: “AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00”, “BAC: Bank of America Quantity: 100, Price: $150 Book Value: $1500.00, BMO: Bank of Montreal Quantity: 70, Price: $130 Book Value: $9100.00”
+    @Test
+    void searchMultipleFilters(){
+        Fixtures.reset();
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");
+            Portfolio.buy("MutualFund", "SSTEX", "State Street Bond", "50", "60.0");
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+            Portfolio.buy("Stock", "BMO", "Bank of Montreal", "70", "130.0");
+        });
+
+        // 1. Symbol + price range
+        String symbolAndRangeResult = assertDoesNotThrow(() -> Portfolio.search("AAPL", "", "100", ""));
+        assertNotNull(symbolAndRangeResult);
+        assertTrue(symbolAndRangeResult.contains("AAPL"));
+        assertFalse(symbolAndRangeResult.contains("BAC"));
+        assertFalse(symbolAndRangeResult.contains("BMO"));
+
+        // 2. Keywords + price range
+        String keywordAndRangeResult = assertDoesNotThrow(() -> Portfolio.search("", "bank", "100", ""));
+        assertNotNull(keywordAndRangeResult);
+        assertTrue(keywordAndRangeResult.contains("BAC"));
+        assertTrue(keywordAndRangeResult.contains("BMO"));
+        assertFalse(keywordAndRangeResult.contains("AAPL"));
+        assertFalse(keywordAndRangeResult.contains("SSTEX"));
+
+    }
+
+    // Input: [SS TEX, “”, “”, “”]
+    // Output: "Invalid symbol input."
+    @Test
+    void mutliWordSymbol(){
+        Fixtures.reset();
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,() -> Portfolio.search("SS TEX", "", "", ""));
+
+        assertEquals("Invalid symbol input.", ex.getMessage());
+    }
+
+    //Input: sell: [BMO, 70, 130] then search: [“”, “bank”, “”, “”]
+    // Output: “BAC: Bank of America Quantity: 100, Price: $150 Book Value: $1500.00”
+    @Test
+    void searchKeywordAfterSell(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+            Portfolio.buy("Stock", "BMO", "Bank of Montreal", "70", "130.0");
+        });
+
+        String sellResult = assertDoesNotThrow(() -> Portfolio.sell("BMO", "70", "130"));
+        assertNotNull(sellResult);
+        assertEquals(1, Portfolio.investments.size());
+        assertEquals("BAC", Portfolio.investments.get(0).getSymbol());
+
+        String searchResult = assertDoesNotThrow(() -> Portfolio.search("", "bank", "", ""));
+        assertNotNull(searchResult);
+        assertTrue(searchResult.contains("BAC"));
+        assertTrue(searchResult.contains("Bank of America"));
+        assertFalse(searchResult.contains("BMO"));
+        assertFalse(searchResult.contains("Bank of Montreal"));
+
+    }
+
+    //Input: buy [Stock, NVDA, Nvidia, 10, 105] then search: [“”, nvidia, “”, “”]
+    // Output: “NVDA: Nvidia Quantity: 10 shares Price: $105.0 Book Value: $1050.00”
+    // *same as the last test case for buy
+    @Test
+    void searchNewPurchase(){
+        Fixtures.reset();
+
+        String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "NVDA", "Nvidia", "10", "105"));
+        assertNotNull(buyResult);
+        assertTrue(buyResult.startsWith("Action completed."));
+        assertEquals(1, Portfolio.investments.size());
+
+        String searchResult = assertDoesNotThrow(() -> Portfolio.search("", "nvidia", "", ""));
+        assertNotNull(searchResult);
+        assertTrue(searchResult.startsWith("NVDA"));
+        assertTrue(searchResult.contains("Nvidia"));
+        assertTrue(searchResult.contains("10"));
+        assertTrue(searchResult.contains("105.0"));
+    }
+
 }
