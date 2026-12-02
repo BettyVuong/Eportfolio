@@ -8,14 +8,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PWCPortfolioSearchTest {
     @BeforeEach
-    void resetState() {
-        Portfolio.investments.clear();
-        Portfolio.keyWords.clear();
-        Portfolio.totalGainStr = "";
+    void setUp() {
+        Fixtures.reset();
     }
 
-    @ParameterizedTest(name = "[{index}] C2={0} | C3={1} | C8={2} | C9={3} | C7={4} | C12={5} | C13={6}")
-    @CsvFileSource(resources = "/search_pwc.csv", delimiter = ',')
+    @ParameterizedTest(name = "PWC search #{index}: {0} {1} {2} {3} {4}")
+    @CsvFileSource(resources = "/pwc/search_pwc.csv", delimiter = ',', numLinesToSkip = 7)
     void search_pairwise(
         String symbolBlock,
         String nameBlock,
@@ -25,60 +23,97 @@ public class PWCPortfolioSearchTest {
         String matchBlock,
         String locationBlock
     ){
+        Fixtures.forState(countBlock, matchBlock);
+        int sizeBefore = Portfolio.investments.size();
 
-        seedPortfolio(countBlock, seededTypeBlock, matchBlock);
+        String keyword = Blocks.keyword(keywordBlock);
+        String minPrice = Blocks.minPrice(minPriceBlock);
+        String maxPrice = Blocks.maxPrice(maxPriceBlock);
+
+        String expected = expectedOutcome(
+                keywordBlock, minPriceBlock, maxPriceBlock, countBlock, matchBlock
+        );
+
+        switch (expected) {
+            case "EMPTY":
+                String emptyResult = assertDoesNotThrow(
+                        () -> Portfolio.search(keyword, minPrice, maxPrice)
+                );
+                assertNotNull(emptyResult);
+                assertEquals(0, Portfolio.investments.size());
+                break;
+            case "Null Pointer Exception":
+                assertThrows(
+                        NullPointerException.class,
+                        () -> Portfolio.search(keyword, minPrice, maxPrice)
+                );
+                break;
+            case "Illegal Argument":
+                assertThrows(
+                        IllegalArgumentException.class,
+                        () -> Portfolio.search(keyword, minPrice, maxPrice)
+                );
+                break;
+            case "OK":
+                String result = assertDoesNotThrow(
+                        () -> Portfolio.search(keyword, minPrice, maxPrice)
+                );
+                assertNotNull(result);
+                assertEquals(sizeBefore, Portfolio.investments.size());
+                if ("OneWord".equals(keywordBlock) || "OneWordLeadTrailWS".equals(keywordBlock)) {
+                    if ("One".equals(countBlock) || "MoreThanOne".equals(countBlock)) {
+                        assertFalse(result.isBlank());
+                    }
+                }
+                break;
+        }
+
 
         
     }
 
-    public static void seedPortfolio(String countBlock, String matchBlock) {
-        int existingCount;
-        switch (countBlock) {
-            case "Zero":
-                existingCount = 0;
-                break;
-            case "One":
-                existingCount = 1;
-                break;
-            case "More than One":
-                existingCount = 2;
-                break;
-            default:
-                 throw new IllegalArgumentException("Unknown C7 block: " + countBlock);
-        };
-
-        int matches;
-        switch (matchBlock){
-            case "Zero":
-                matches = 0;
-                break;
-            case "One":
-                matches = 1;
-                break;
-            case "More than One":
-                matches = 2;
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown C12 block: " + matchBlock);
+    private static boolean isValidBoundBlock(String block) {
+        if (block == null || block.isEmpty()) {
+            return true;
         }
-
-        for (int i = 0; i < existingCount ; i ++){
-            String sym;
-            if (i < matches){
-                sym = "AAPL";
-            }else{
-                sym = "MSFT" + i;
-                
-            }
-            Stock s = new Stock();
-            s.setType("stock");
-            s.setSymbol(sym);
-            s.setName("Sample " + sym);
-            s.setQuantity(10);
-            s.setPrice(50.0);
-            s.calculateBookVal(10, 50.0);
-            Portfolio.investments.add(s);
+        switch (block) {
+            case "PosDouble":
+            case "PosInt":
+            case "MoreThan2DP":
+            case "DoubleWithWS":
+                return true;
+            default:
+                return false;
         }
-        return;
     }
+
+    public static String expectedOutcome(
+            String keywordBlock,
+            String minPriceBlock,
+            String maxPriceBlock,
+            String countBlock,
+            String matchBlock
+    ) {
+        if ("Zero".equals(countBlock)) {
+            return "EMPTY";
+        }
+
+        if ("Null".equals(keywordBlock)) {
+            return "Null Pointer Exception";
+        }
+
+        boolean validKeyword = "Empty".equals(keywordBlock)|| "OneWord".equals(keywordBlock)|| "MultiWord".equals(keywordBlock)|| "SpacesOnly".equals(keywordBlock)|| "MultiWordLeadTrailWS".equals(keywordBlock)|| "OneWordLeadTrailWS".equals(keywordBlock);
+
+        if (!validKeyword) {
+            return "Illegal Argument";
+        }
+
+        if (!isValidBoundBlock(minPriceBlock) || !isValidBoundBlock(maxPriceBlock)) {
+            return "Illegal Argument";
+        }
+
+        return "OK";
+    }
+    
+
 }

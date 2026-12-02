@@ -23,16 +23,16 @@ class PWCPortfolioBuyTest {
     @CsvFileSource(resources = "/pwc/buy_pwc.csv", delimiter = ',', numLinesToSkip = 7)
     void buy_pairwise(
             // All of the blocks from the IDM
-            String typeBlock,
-            String symbolBlock,
-            String nameBlock,
-            String qtyBlock,
-            String priceBlock,
-            String countBlock,
-            String matchBlock
+            String typeBlock, // Investment type
+            String symbolBlock, // Investment symbol
+            String nameBlock, // Full investment name
+            String qtyBlock, // Quantity purchased
+            String priceBlock, // Price / unit
+            String countBlock, // Current investments
+            String matchBlock // If the investment exists
     ) {
 
-
+        // Set up the portfolio
         Fixtures.forState(countBlock, matchBlock);
         int sizeBefore = Portfolio.investments.size();
 

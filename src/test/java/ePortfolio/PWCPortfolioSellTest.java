@@ -19,19 +19,28 @@ public class PWCPortfolioSellTest {
             String qtyBlock,
             String priceBlock,
             String countBlock,
-            String seededTypeBlock,
+            String posBlock,
             String matchBlock
     ) {
         Fixtures.forState(countBlock, matchBlock);
         int sizeBefore = Portfolio.investments.size();
-
         // Map all of the values from their block String valeues from IDM table
         String baseSymbol = Blocks.targetSymbol(matchBlock, posBlock);
-        String symbol = Blocks.formatSymbol(symbolFmtBlock, baseSymbol);
+        String symbol = Blocks.formatSymbol(symbolBlock, baseSymbol);
         String quantity = Blocks.quantity(qtyBlock);
         String price = Blocks.price(priceBlock);
 
-        String expected = expectedOutcome(symbolBlock, qtyBlock, priceBlock, countBlock, matchBlock);
+        Investment targetBefore = Portfolio.investments.stream().filter(inv -> inv.getSymbol().equalsIgnoreCase(baseSymbol)).findFirst().orElse(null);
+        int qtyBefore = 0;
+        double bookValBefore = 0.0;
+        if (targetBefore != null) {
+            qtyBefore = targetBefore.getQuantity();
+            bookValBefore = targetBefore.getBookVal();
+        }
+
+        
+
+        String expected = expectedOutcome(symbolBlock, qtyBlock, priceBlock, countBlock, matchBlock,qtyBefore);
 
         switch (expected) {
             case "EMPTY":

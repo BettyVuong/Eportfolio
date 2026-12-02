@@ -9,154 +9,86 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PWCPortfolioUpdateTest {
     @BeforeEach
-    void resetState(){
-        Portfolio.investments.clear();
-        Portfolio.keyWords.clear();
-        Portfolio.totalGainStr = "";
+    void setUp() {
+        Fixtures.reset();
     }
 
-    @ParameterizedTest(name = "[{index}] C5={0} | C6={1} | C7={2}")
-    @CsvFileSource(resources = "/update_pwc.csv", delimiter = ',')
+    @ParameterizedTest(name = "PWC update #{index}: {0} {1} {2} {3}")
+    @CsvFileSource(resources = "/pwc/update_pwc.csv", delimiter = ',', numLinesToSkip = 7)
     void updatePairwise(
         String priceBlock,
         String indexBlock,
-        String countBlock 
+        String countBlock,
+        String matchBlock
     ){
-        seedPortfolio(countBlock, seededTypeBlock, matchBlock);
+        Fixtures.forState(countBlock, matchBlock);
+        int sizeBefore = Portfolio.investments.size();
 
-        String priceBlock = mapPrice();
-        String indexBlock = mapIndex();
+        Blocks.index(indexBlock);
 
-        String expected = expectedOutcome(index, existingCount, priceBlock);
-        Portfolio portfolio = new Portfolio();
+        String mappedPrice = Blocks.price(priceBlock);
+        int targetIndex = mapUpdateIndex(indexBlock, sizeBefore);
+
+
+
+        Investment targetBefore = null;
+        double oldPrice = 0.0;
+        double oldBookVal = 0.0;
+        if (targetIndex >= 0 && targetIndex < sizeBefore) {
+            targetBefore = Portfolio.investments.get(targetIndex);
+            oldPrice = targetBefore.getPrice();
+            oldBookVal = targetBefore.getBookVal();
+        }
+
+       
 
         switch(expected){
-            case "Index Out of Bounds":
-                assertThrows(IndexOutOfBoundsException.class, ()->portfolio.update(priceBlock,indexBlock));
+            case "Index Out Of Bounds":
+                assertThrows(
+                        IndexOutOfBoundsException.class,
+                        () -> Portfolio.update(mappedPrice, targetIndex)
+                );
                 break;
             case "Illegal Argument":
-                assertThrows(IllegalArgumentException.class, ()->portfolio.update(priceBlock,indexBlock));
+                assertThrows(
+                        IllegalArgumentException.class,
+                        () -> Portfolio.update(mappedPrice, targetIndex)
+                );
                 break;
             case "OK":
-                String m = assertDoesNotThrow(()->portfolio.update(priceBlock,indexBlock));
-                assertNotNull(m);
+                String result = assertDoesNotThrow(
+                        () -> Portfolio.update(mappedPrice, targetIndex)
+                );
+                assertNotNull(result);
+                assertEquals(sizeBefore, Portfolio.investments.size());
+                assertNotNull(targetBefore);
+                assertTrue(targetBefore.getPrice() > 0.0);
+                if (targetBefore.getPrice() != oldPrice) {
+                    assertNotEquals(oldBookVal, targetBefore.getBookVal());
+                }
+                break;
+        
+           
         }
 
     }
 
-    public static String expectedOutcome(int index, int count, String priceBlock){
-        if (index < 0 || index > count){
-            return "Index Out of Bounds";
+    
+
+    
+
+    public static String expectedOutcome(int index, int existingCount, String priceBlock) {
+        if (existingCount == 0 || index < 0 || index >= existingCount) {
+            return "Index Out Of Bounds";
         }
 
-        boolean validPrice = "PosDouble".equals(priceBlock)
-                || "PosInt".equals(priceBlock)
-                || "DoubleWithWS".equals(priceBlock)
-                || "MoreThan2DP".equals(priceBlock)
-                || "Infinity".equals(priceBlock)
-                || "NaN".equals(priceBlock);
+        boolean validPrice = "PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)|| "LeadTrailWS".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock);
 
-        if (!validPrice){
+        if (!validPrice) {
             return "Illegal Argument";
         }
 
         return "OK";
-    }
-
-    public static String mapPrice(String block){
-        switch (block){
-            case "Empty":
-                return "";
-            case "Positive double":
-                return "2.0";
-            case "Negative double":
-                return "-7.0";
-            case "Positive integer":
-                return "11";
-            case "Zero":
-                return "0";
-            case "Non-numeric":
-                return "J";
-            case "Too large (infinity)": //double check this one but for now
-                return "Infinity";
-            case "NaN":
-                return "NaN";
-            case "Double with whitespace":
-                return "  2.0";
-            case "More than 2 decimal places":
-                return "1.23456";
-            default:
-                throw new IllegalArgumentException("Unknown C5 block: " + block);
-
-        }
-    }
-
-    public static int mapIndex(String indexBlock, int countBlock){
-        switch (indexBlock){
-            case "First":
-                return 0;
-            case "Middle":
-                return countBlock/2;
-            case "Last":
-                return countBlock-1;
-            case "Negative":
-                return -1;
-            case "OutOfBoundsHigh":
-                return countBlock;
-            default:
-                throw new IllegalArgumentException("Unknown index block: " + indexBlock);
-        }
-    }
-
-    public static void seedPortfolio(String countBlock, String matchBlock) {
-        int existingCount;
-        switch (countBlock) {
-            case "Zero":
-                existingCount = 0;
-                break;
-            case "One":
-                existingCount = 1;
-                break;
-            case "More than One":
-                existingCount = 2;
-                break;
-            default:
-                 throw new IllegalArgumentException("Unknown C7 block: " + countBlock);
-        };
-
-        int matches;
-        switch (matchBlock){
-            case "Zero":
-                matches = 0;
-                break;
-            case "One":
-                matches = 1;
-                break;
-            case "More than One":
-                matches = 2;
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown C12 block: " + matchBlock);
-        }
-
-        for (int i = 0; i < existingCount ; i ++){
-            String sym;
-            if (i < matches){
-                sym = "AAPL";
-            }else{
-                sym = "MSFT" + i;
-                
-            }
-            Stock s = new Stock();
-            s.setType("stock");
-            s.setSymbol(sym);
-            s.setName("Sample " + sym);
-            s.setQuantity(10);
-            s.setPrice(50.0);
-            s.calculateBookVal(10, 50.0);
-            Portfolio.investments.add(s);
-        }
-        return;
     }
 
 
