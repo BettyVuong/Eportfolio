@@ -91,6 +91,7 @@ final class Blocks {
         }
     }
 
+    // invalid price
     static boolean invalidPrice(String c5){
         if ("NegDouble".equals(c5) || "Zero".equals(c5) || "Infinity".equals(c5) || "NaN".equals(c5) || "NonNumeric".equals(c5)) {
             return true;
