@@ -6,7 +6,7 @@ import org.junit.jupiter.params.provider.CsvFileSource;
 
 
 
-public class BCCPortfolioSellTest {
+class BCCPortfolioSellTest {
      @BeforeEach
     void setUp() {
         Fixtures.reset();

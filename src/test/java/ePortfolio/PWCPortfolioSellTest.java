@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 
-public class PWCPortfolioSellTest {
+class PWCPortfolioSellTest {
     @BeforeEach
     void setUp() {
         Fixtures.reset();
