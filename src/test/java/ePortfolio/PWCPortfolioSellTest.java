@@ -121,15 +121,19 @@ public class PWCPortfolioSellTest {
             return "Illegal Argument";
         }
 
-        if ("Zero".equals(matchBlock) || "NA".equals(matchBlock) || "Empty".equals(symbolFmtBlock)) {
+        if ("Empty".equals(symbolFmtBlock)) {
             return "OK";
         }
 
         boolean validQty = "PosInt".equals(qtyBlock);
-        boolean validPrice = "PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)| "Infinity".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock);
+        boolean validPrice = "PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)|| "Infinity".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock);
 
         if (!validQty || !validPrice) {
             return "Illegal Argument";
+        }
+
+        if ("Zero".equals(matchBlock) || "NA".equals(matchBlock)) {
+            return "OK";
         }
 
         int parsedQty = Integer.parseInt(Blocks.quantity(qtyBlock).trim());
