@@ -74,4 +74,12 @@ final class Fixtures {
         Portfolio.updateHashMap(Portfolio.keyWords, Portfolio.investments);
     }
     
+    static void setNameAt(int index, String newName) {
+        Investment oldInvestment = Portfolio.investments.get(index);
+        if (oldInvestment instanceof Stock) {
+            Portfolio.investments.set(index, new Stock(oldInvestment.getType(), oldInvestment.getSymbol(), newName, oldInvestment.getQuantity(), oldInvestment.getPrice(), oldInvestment.getBookVal()));
+        } else if (oldInvestment instanceof MutualFund) {
+            Portfolio.investments.set(index, new MutualFund(oldInvestment.getType(), oldInvestment.getSymbol(), newName, oldInvestment.getQuantity(), oldInvestment.getPrice(), oldInvestment.getBookVal()));
+        }
+    }
 }
