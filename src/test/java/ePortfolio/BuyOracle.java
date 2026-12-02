@@ -48,6 +48,7 @@ final class BuyOracle {
                         IllegalArgumentException.class,
                         () -> Portfolio.buy(type, symbol, name, quantity, price)
                 , row);
+                assertEquals(sizeBefore, Portfolio.investments.size(), row);
                 break;
             case "Type Mismatch":
                 String mismatchResult = assertDoesNotThrow(
