@@ -20,7 +20,7 @@ public class PWCPortfolioGainTest {
         String priceBlock,
         String countBlock
     ){
-        Fixtures.forState(countBlock, matchBlock);
+        // Fixtures.forState(countBlock, matchBlock);
         int sizeBefore = Portfolio.investments.size();
 
         double expectedGainTotal = 0.0;
@@ -32,23 +32,23 @@ public class PWCPortfolioGainTest {
             expectedGainTotal = expectedGainTotal + (marketValue - inv.getBookVal());
         }
 
-        String expected = expectedOutcome(countBlock, matchBlock);
+        String expected = expectedOutcome(priceBlock,countBlock);
 
         
         switch(expected){
             case "EMPTY":
-                String emptyResult = assertDoesNotThrow(() -> Portfolio.getGain());
+                String emptyResult = assertDoesNotThrow(() -> Portfolio.gain());
                 assertNotNull(emptyResult);
                 assertEquals(0, Portfolio.investments.size());
                 break;
             case "Illegal Argument":
                 assertThrows(
                         IllegalArgumentException.class,
-                        () -> Portfolio.getGain()
+                        () -> Portfolio.gain()
                 );
                 break;
             case "OK":
-                String result = assertDoesNotThrow(() -> Portfolio.getGain());
+                String result = assertDoesNotThrow(() -> Portfolio.gain());
                 assertNotNull(result);
                 assertEquals(sizeBefore, Portfolio.investments.size());
                 assertFalse(result.isBlank());

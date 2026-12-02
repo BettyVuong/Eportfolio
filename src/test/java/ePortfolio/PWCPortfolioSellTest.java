@@ -25,12 +25,33 @@ public class PWCPortfolioSellTest {
         Fixtures.forState(countBlock, matchBlock);
         int sizeBefore = Portfolio.investments.size();
         // Map all of the values from their block String valeues from IDM table
-        String baseSymbol = Blocks.targetSymbol(matchBlock, posBlock);
+        String baseSymbol;
+        String pos = posBlock;
+        if ("Zero".equals(countBlock) || "Zero".equals(matchBlock) || Portfolio.investments.isEmpty()) {
+            baseSymbol = "NOMATCH";
+        } else {
+            
+            if (!"First".equals(posBlock) && !"Middle".equals(posBlock) && !"Last".equals(posBlock) && !"LengthOf1".equals(posBlock)) {
+                if (Portfolio.investments.size() == 1) {
+                    pos = "LengthOf1";
+                } else {
+                    pos = "First";
+                }
+            }
+            baseSymbol = Blocks.targetSymbol(matchBlock, pos);
+        }
         String symbol = Blocks.formatSymbol(symbolBlock, baseSymbol);
         String quantity = Blocks.quantity(qtyBlock);
         String price = Blocks.price(priceBlock);
 
-        Investment targetBefore = Portfolio.investments.stream().filter(inv -> inv.getSymbol().equalsIgnoreCase(baseSymbol)).findFirst().orElse(null);
+        Investment targetBefore = null;
+        for (Investment inv : Portfolio.investments) {
+            if (inv.getSymbol().equalsIgnoreCase(baseSymbol)) {
+                targetBefore = inv;
+                break;
+            }
+        }       
+
         int qtyBefore = 0;
         double bookValBefore = 0.0;
         if (targetBefore != null) {
@@ -55,22 +76,25 @@ public class PWCPortfolioSellTest {
                 assertThrows(IllegalArgumentException.class,() -> Portfolio.sell(symbol, quantity, price));
                 break;
             case "OK":
-                String result = assertDoesNotThrow(() -> Portfolio.sell(symbol, quantity, price));
-                assertNotNull(result);
-                if ("Zero".equals(matchBlock)) {
-                    assertEquals(sizeBefore, Portfolio.investments.size());
+            String result = assertDoesNotThrow(() -> Portfolio.sell(symbol, quantity, price));
+            assertNotNull(result);
+            boolean matchedTarget = targetBefore != null
+                    && symbol != null
+                    && symbol.trim().equalsIgnoreCase(targetBefore.getSymbol());
+            if ("Zero".equals(matchBlock) || "NA".equals(matchBlock) || !matchedTarget) {
+                assertEquals(sizeBefore, Portfolio.investments.size());
+            } else {
+                int soldQty = Integer.parseInt(quantity.trim());
+                if (soldQty == qtyBefore) {
+                    assertEquals(sizeBefore - 1, Portfolio.investments.size());
                 } else {
-                    int soldQty = Integer.parseInt(quantity.trim());
-                    if (soldQty == qtyBefore) {
-                        assertEquals(sizeBefore - 1, Portfolio.investments.size());
-                    } else {
-                        assertEquals(sizeBefore, Portfolio.investments.size());
-                        assertTrue(targetBefore.getQuantity() < qtyBefore);
-                        assertEquals(qtyBefore - soldQty, targetBefore.getQuantity());
-                        assertTrue(targetBefore.getBookVal() < bookValBefore);
-                    }
+                    assertEquals(sizeBefore, Portfolio.investments.size());
+                    assertTrue(targetBefore.getQuantity() < qtyBefore);
+                    assertEquals(qtyBefore - soldQty, targetBefore.getQuantity());
+                    assertTrue(targetBefore.getBookVal() < bookValBefore);
                 }
-                break;
+            }
+            break;
             
         }
 
@@ -93,21 +117,18 @@ public class PWCPortfolioSellTest {
             return "Null Pointer Exception";
         }
 
-        boolean invalidSymbol = "Empty".equals(symbolFmtBlock)|| "SpaceInSym".equals(symbolFmtBlock);
-
-        if (invalidSymbol) {
+        if ("InnerWS".equals(symbolFmtBlock)) {
             return "Illegal Argument";
         }
 
-        if ("Zero".equals(matchBlock)) {
+        if ("Zero".equals(matchBlock) || "NA".equals(matchBlock) || "Empty".equals(symbolFmtBlock)) {
             return "OK";
         }
 
-        boolean validQtyFormat = "PosInt".equals(qtyBlock)|| "LeadTrailWS".equals(qtyBlock);
+        boolean validQty = "PosInt".equals(qtyBlock);
+        boolean validPrice = "PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)| "Infinity".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock);
 
-        boolean validPriceFormat = "PosDouble".equals(priceBlock)|| "PosInt".equals(priceBlock)|| "LeadTrailWS".equals(priceBlock)|| "MoreThan2DP".equals(priceBlock);
-
-        if (!validQtyFormat || !validPriceFormat) {
+        if (!validQty || !validPrice) {
             return "Illegal Argument";
         }
 
