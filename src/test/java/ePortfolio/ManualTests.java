@@ -239,4 +239,86 @@ public class ManualTests {
     // Output: "AAPL: apple inc Quantity: 30 shares Price: $340.09 Book Value: $6009.99"
     @Test
     void updateInvestmentPriceAtIndexZero() {
+        Fixtures.reset();
+        assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "apple inc", "30", "200.0"));
+        Portfolio.investments.update(("6009.99",0);
+
+        String result = assertDoesNotThrow(() -> Portfolio.update(0, 340.09));
+
+        assertNotNull(result);
+
+        // Can potentially check all values
+        assertEquals(1, Portfolio.investments.size());
+        Investment inv = Portfolio.investments.get(0);
+        assertEquals(6009.99, inv.getBookVal(), 1e-6);
+    }
+
+
+    //Input: [0, 0], [-1, 0]
+    //Output: "Price is less than or equal to zero."
+    @Test
+    void updateNegativePrice(){
+        Fixtures.reset();
+        String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "99.5"));
+        assertNotNull(buyResult);
+        String result = assertDoesNotThrow( ()->Portfolio.investments.update("0",0));
+        assertTrue(result.startsWith("Price is less than or equal to zero"));
+        String result = assertDoesNotThrow( ()->Portfolio.investments.update("-1",0));
+        assertTrue(result.startsWith("Price is less than or equal to zero"));
+
+
+    }
+    
+    // Input [200, 0]
+    // Output: "AAPL: Apple Quantity: 30 shares Price: $200.00 Book Value: $6000.00"
+    @Test
+    void updateSamePrice(){
+        Fixtures.reset();
+        String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "200"));
+        assertNotNull(buyResult);
+
+        result = assertDoesNotThrow(()->Portfolio.update("200",0));
+        Investment inv = Portfolio.investments.get(0);
+        assertEquals(expectedBookVal, inv.getBookVal(), 1e-6);
+        assertTrue(result.startsWith("AAPL: Apple Quantity"));//maybe bad check
+
+    
+
+    }
+
+    //Input: []
+    / Output: gain(): “$0.0”
+    @Test
+    void gainEmptyPortfolio(){
+        Fixtures.reset();
+
+        assertTrue(Portfolio.investments.isEmpty());
+
+        String message = assertDoesNotThrow(Portfolio::gain);
+
+        assertEquals("", message);
+        assertEquals("$0.0", Portfolio.totalGainStr);
+    }
+
+    @Test
+    void searchAllFieldsEmpty(){
+        Fixtures.reset();
+
+        assertDoesNotThrow(() -> {
+            Portfolio.buy("Stock", "AAPL", "Apple", "30", "200.0");
+            Portfolio.buy("MutualFund", "SSTEX", "State Street Bond", "50", "60.0");
+            Portfolio.buy("Stock", "BAC", "Bank of America", "100", "150.0");
+            Portfolio.buy("Stock", "BMO", "Bank of Montreal", "70", "130.0");
+        });
+
+        assertEquals(4, Portfolio.investments.size());
+
+        String result = assertDoesNotThrow(() -> Portfolio.search("", "", "", ""));
+
+        assertNotNull(result);
+        assertTrue(result.contains("AAPL"));
+        assertTrue(result.contains("SSTEX"));
+        assertTrue(result.contains("BAC"));
+        assertTrue(result.contains("BMO"));
+    }
 }
