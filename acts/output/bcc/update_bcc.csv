@@ -19,4 +19,4 @@ PosDouble,First,MoreThanOne
 PosDouble,Last,MoreThanOne
 PosDouble,OutOfBounds,MoreThanOne
 PosDouble,LengthOf1,One
-PosDouble,OutofBounds,Zero
+PosDouble,OutOfBounds,Zero
