@@ -82,4 +82,13 @@ final class Fixtures {
             Portfolio.investments.set(index, new MutualFund(oldInvestment.getType(), oldInvestment.getSymbol(), newName, oldInvestment.getQuantity(), oldInvestment.getPrice(), oldInvestment.getBookVal()));
         }
     }
+
+    static void setPriceAt(int index, double newPrice){
+        Investment oldInvestment = Portfolio.investments.get(index);
+        if(oldInvestment instanceof Stock){
+            Portfolio.investments.set(index, new Stock(oldInvestment.getType(), oldInvestment.getSymbol(), oldInvestment.getName(), oldInvestment.getQuantity(), newPrice, oldInvestment.getBookVal()));
+        } else if(oldInvestment instanceof MutualFund){
+            Portfolio.investments.set(index, new MutualFund(oldInvestment.getType(), oldInvestment.getSymbol(), oldInvestment.getName(), oldInvestment.getQuantity(), newPrice, oldInvestment.getBookVal()));
+        }
+    }
 }
