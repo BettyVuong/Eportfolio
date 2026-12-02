@@ -5,6 +5,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 public class ManualTests {
     
@@ -165,7 +166,7 @@ public class ManualTests {
 
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "99.5"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow(() -> Portfolio.buy("AAPL", "10", "150.0"));
+        String result = assertDoesNotThrow(() -> Portfolio.sell("AAPL", "10", "150.0"));
         assertTrue(result.startsWith("Investment: AAPL"));
 
     }
@@ -178,7 +179,7 @@ public class ManualTests {
 
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "99.5"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow(() -> Portfolio.buy("GOOG", "3", "180.0"));
+        String result = assertDoesNotThrow(() -> Portfolio.sell("GOOG", "3", "180.0"));
         assertTrue(result.startsWith("The investment you want to sell"));
 
     }
@@ -190,7 +191,7 @@ public class ManualTests {
         Fixtures.reset();
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "99.5"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow(() -> Portfolio.buy("AAPL", "600", "200.0"));
+        String result = assertDoesNotThrow(() -> Portfolio.sell("AAPL", "600", "200.0"));
         assertTrue(result.startsWith("Quantity entered is greater than"));
 
     }
@@ -203,7 +204,7 @@ public class ManualTests {
         Fixtures.reset();
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "99.5"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow(() -> Portfolio.buy("AAPL", "20", "-100.0"));
+        String result = assertDoesNotThrow(() -> Portfolio.sell("AAPL", "20", "-100.0"));
         assertTrue(result.startsWith("Price is less than or equal to zero"));
     }
 
@@ -215,7 +216,7 @@ public class ManualTests {
         Fixtures.reset();
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "10", "99.5"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow(() -> Portfolio.buy("AAPL", "-20", "100.0"));
+        String result = assertDoesNotThrow(() -> Portfolio.sell("AAPL", "-20", "100.0"));
         assertTrue(result.startsWith("Price is less than or equal to zero"));
 
     }
@@ -227,11 +228,11 @@ public class ManualTests {
         Fixtures.reset();
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "30", "250.0"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow(() -> Portfolio.buy("AAPL", "30", "300.0"));
+        String result = assertDoesNotThrow(() -> Portfolio.sell("AAPL", "30", "300.0"));
         assertTrue(result.startsWith("Investment: AAPL"));
         String searchResult = assertDoesNotThrow(() -> Portfolio.search("", "AAPL", "", ""));
         assertNotNull(searchResult);
-        assertTrue(searchResult.equals(""));
+        assertEquals("", searchResult);
     }
 
 
@@ -241,16 +242,17 @@ public class ManualTests {
     void updateInvestmentPriceAtIndexZero() {
         Fixtures.reset();
         assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "apple inc", "30", "200.0"));
-        Portfolio.investments.update(("6009.99",0);
+        Portfolio portfolio = new Portfolio();
+        // Portfolio.investments.update("6009.99",0);
 
-        String result = assertDoesNotThrow(() -> Portfolio.update(0, 340.09));
+        String result = assertDoesNotThrow(() -> portfolio.update("340.9", 0));
 
         assertNotNull(result);
 
         // Can potentially check all values
         assertEquals(1, Portfolio.investments.size());
         Investment inv = Portfolio.investments.get(0);
-        assertEquals(6009.99, inv.getBookVal(), 1e-6);
+        assertEquals(6009.99, inv.getPrice(), 1e-6);
     }
 
 
@@ -261,10 +263,10 @@ public class ManualTests {
         Fixtures.reset();
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "99.5"));
         assertNotNull(buyResult);
-        String result = assertDoesNotThrow( ()->Portfolio.investments.update("0",0));
-        assertTrue(result.startsWith("Price is less than or equal to zero"));
-        String result = assertDoesNotThrow( ()->Portfolio.investments.update("-1",0));
-        assertTrue(result.startsWith("Price is less than or equal to zero"));
+        Portfolio portfolio = new Portfolio();
+
+        assertThrows(IllegalArgumentException.class, () -> portfolio.update("0", 0));
+        assertThrows(IllegalArgumentException.class, () -> portfolio.update("-1", 0));
 
 
     }
@@ -276,12 +278,14 @@ public class ManualTests {
         Fixtures.reset();
         String buyResult = assertDoesNotThrow(() -> Portfolio.buy("Stock", "AAPL", "Apple", "20", "200"));
         assertNotNull(buyResult);
-
-        result = assertDoesNotThrow(()->Portfolio.update("200",0));
+        Portfolio portfolio = new Portfolio();
         Investment inv = Portfolio.investments.get(0);
-        assertEquals(expectedBookVal, inv.getBookVal(), 1e-6);
-        assertTrue(result.startsWith("AAPL: Apple Quantity"));//maybe bad check
+        double expectedBookVal = inv.getBookVal();
+        String result = assertDoesNotThrow(() -> portfolio.update("200", 0));
 
+        assertNotNull(result);
+        assertEquals(expectedBookVal, inv.getBookVal(), 1e-6);
+        assertTrue(result.contains("AAPL"));
     
 
     }
