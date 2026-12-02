@@ -159,7 +159,18 @@ final class Blocks {
                 throw new IllegalArgumentException("Invalid c4 value: " + c4);
         }
     }
-    
+
+    // invalid quantity
+    static boolean invalidQty(String c4) {
+        if ("NegInt".equals(c4) || "Zero".equals(c4) || "Empty".equals(c4) || "NonNumeric".equals(c4) || "Decimal".equals(c4) || "IntOverflow".equals(c4)) {
+            return true;
+        } else if ("PosInt".equals(c4) || "IntWithWS".equals(c4)) {
+            return false;
+        } else {
+            throw new IllegalArgumentException("Invalid c4 value: " + c4);
+        }
+    }
+
     // keyword search
     static String keyword(String c11) {
         switch(c11){
