@@ -15,12 +15,12 @@ public class PWCPortfolioGainTest {
 
 
     @ParameterizedTest(name = "PWC gain #{index}: {0} {1}")
-    @CsvFileSource(resources = "/pwc/gain_pwc.csv", delimiter = ',', numLinesToSkip = 7)
+    @CsvFileSource(resources = "/pwc/gain_pwc.csv", delimiter = ',', numLinesToSkip = 1)
     void gain_pairwise(
         String priceBlock,
         String countBlock
     ){
-        // Fixtures.forState(countBlock, matchBlock);
+        Fixtures.forState(countBlock, "NA");
         int sizeBefore = Portfolio.investments.size();
 
         double expectedGainTotal = 0.0;
