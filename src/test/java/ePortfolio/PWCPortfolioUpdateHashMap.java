@@ -12,7 +12,7 @@ class PWCUpdateHashMapTest {
     }
 
     @ParameterizedTest(name = "PWC updateHashMap #{index}: c11 = {0}, c7 = {1}")
-    @CsvFileSource(resources = "/pwc/update_hashmap_pwc.csv", delimiter = ',', numLinesToSkip = 1)
+    @CsvFileSource(resources = "/pwc/updateHashMap_pwc.csv", delimiter = ',', numLinesToSkip = 1)
     void updateHashMap_pairwise(String c11, String c7) {
         UpdateHashMapOracle.execute(c11, c7);
     }
