@@ -1,0 +1,35 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:20 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 6
+# Maximum number of values per parameter: 10
+# Number of configurations: 25
+C2_Symbol,C4_Quantity,C5_Price,C7_Investments,C12_SymbolMatches,C13_MatchPosition
+ValidUpper,PosInt,PosDouble,MoreThanOne,One,Middle
+ValidMixed,PosInt,PosDouble,MoreThanOne,One,Middle
+Empty,PosInt,PosDouble,MoreThanOne,One,Middle
+LeadTrailWS,PosInt,PosDouble,MoreThanOne,One,Middle
+InnerWS,PosInt,PosDouble,MoreThanOne,One,Middle
+Null,PosInt,PosDouble,MoreThanOne,One,Middle
+ValidUpper,Empty,PosDouble,MoreThanOne,One,Middle
+ValidUpper,NegInt,PosDouble,MoreThanOne,One,Middle
+ValidUpper,NonNumeric,PosDouble,MoreThanOne,One,Middle
+ValidUpper,Zero,PosDouble,MoreThanOne,One,Middle
+ValidUpper,Decimal,PosDouble,MoreThanOne,One,Middle
+ValidUpper,IntWithWS,PosDouble,MoreThanOne,One,Middle
+ValidUpper,IntOverflow,PosDouble,MoreThanOne,One,Middle
+ValidUpper,PosInt,Empty,MoreThanOne,One,Middle
+ValidUpper,PosInt,NegDouble,MoreThanOne,One,Middle
+ValidUpper,PosInt,PosInt,MoreThanOne,One,Middle
+ValidUpper,PosInt,Zero,MoreThanOne,One,Middle
+ValidUpper,PosInt,Infinity,MoreThanOne,One,Middle
+ValidUpper,PosInt,NaN,MoreThanOne,One,Middle
+ValidUpper,PosInt,NonNumeric,MoreThanOne,One,Middle
+ValidUpper,PosInt,DoubleWithWS,MoreThanOne,One,Middle
+ValidUpper,PosInt,MoreThan2DP,MoreThanOne,One,Middle
+ValidUpper,PosInt,PosDouble,MoreThanOne,MoreThanOne,Middle
+ValidUpper,PosInt,PosDouble,MoreThanOne,One,First
+ValidUpper,PosInt,PosDouble,MoreThanOne,One,Last
+ValidUpper,PosInt,PosDouble,MoreThanOne,Zero,NA
+ValidUpper,PosInt,PosDouble,One,One,LengthOf1
+ValidUpper,PosInt,PosDouble,Zero,Zero,NA

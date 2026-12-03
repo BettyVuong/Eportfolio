@@ -1,0 +1,12 @@
+[System]
+Name: searchRange
+
+[Parameter]
+C5_Price (enum) : [PosDouble], Empty, NegDouble, PosInt, Zero, Infinity, NaN, NonNumeric, DoubleWithWS, MoreThan2DP
+C6_Index (enum) : First, [Middle], Last, LengthOf1, OutOfBounds
+C7_Investments (enum) : Zero, One, [MoreThanOne]
+
+[Constraint]
+C7_Investments = "Zero" => C6_Index = "OutOfBounds"
+C7_Investments = "One" => (C6_Index = "LengthOf1" || C6_Index = "OutOfBounds")
+C6_Index = "LengthOf1" => C7_Investments = "One"

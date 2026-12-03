@@ -2,3 +2,10 @@
 *.class
 *.jar
 out/
+!gradle/wrapper/gradle-wrapper.jar
+build/
+.gradle/
+LastOpenedFiles.xml
+acts_3.3.jar
+.vscode/
+bin/

@@ -1,0 +1,40 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:18 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 7
+# Maximum number of values per parameter: 10
+# Number of configurations: 33
+C1_Type,C2_Symbol,C3_Name,C4_Quantity,C5_Price,C7_Investments,C12_SymbolMatches
+Stock,ValidUpper,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+MutualFund,ValidUpper,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Other,ValidUpper,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidMixed,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,Empty,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,LeadTrailWS,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,InnerWS,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,Null,OneWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,Empty,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,MultiWord,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,SpacesOnly,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,MultiWordLeadTrailWS,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWordLeadTrailWS,PosInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,Empty,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,NegInt,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,NonNumeric,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,Zero,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,Decimal,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,IntWithWS,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,IntOverflow,PosDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,Empty,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,NegDouble,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,PosInt,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,Zero,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,Infinity,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,NaN,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,NonNumeric,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,DoubleWithWS,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,MoreThan2DP,MoreThanOne,Zero
+Stock,ValidUpper,OneWord,PosInt,PosDouble,Zero,Zero
+Stock,ValidUpper,OneWord,PosInt,PosDouble,One,Zero
+Stock,ValidUpper,OneWord,PosInt,PosDouble,MoreThanOne,One
+Stock,ValidUpper,OneWord,PosInt,PosDouble,MoreThanOne,MoreThanOne

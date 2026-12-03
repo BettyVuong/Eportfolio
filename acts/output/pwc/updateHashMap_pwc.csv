@@ -1,0 +1,20 @@
+# ACTS Test Suite Generation: Mon Nov 30 15:48:39 EST 2026
+#  '*' represents don't care value 
+# Degree of interaction coverage: 2
+# Number of parameters: 2
+# Maximum number of values per parameter: 7
+# Number of configurations: 13
+C11_Keyword,C7_Investments
+Empty,One
+Empty,MoreThanOne
+OneWord,One
+OneWord,MoreThanOne
+MultiWord,One
+MultiWord,MoreThanOne
+SpacesOnly,One
+SpacesOnly,MoreThanOne
+MultiWordLeadTrailWS,One
+MultiWordLeadTrailWS,MoreThanOne
+OneWordLeadTrailWS,One
+OneWordLeadTrailWS,MoreThanOne
+NA,Zero
