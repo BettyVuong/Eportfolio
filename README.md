@@ -188,3 +188,6 @@ action: window is closed and program is terminated
 My program could be better if I was able to refine my search and make it more efficient. I feel the way I 
 approached search was very divide and conquer. I could've cut my code my a lot of lines if I was more
 efficient.
+
+## Testing
+See [TESTING.md] for a guide on how to run the test suites
